@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>「 ʙʀᴀꜱꜱᴛᴏᴜᴄʜ 」</title>
+<title>「 ʀᴏss 」</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -81,7 +81,8 @@ footer{margin-top:auto;padding:12px;border-radius:18px}
 .logo{position:absolute;left:0;top:10px;padding:2px;margin:0}
 .logo svg{width:100%;height:100%}
 .nombre{flex:0 1 224px}
-.volver{display:inline-block;padding:6px 14px;border-radius:12px;margin-bottom:12px}
+.volver{display:grid;place-items:center;width:52px;height:44px;border-radius:12px;margin:16px auto 0;font-size:1.3rem;letter-spacing:0;font-variant-caps:normal}
+.usuario{width:max-content;max-width:100%;margin:-4px auto 14px;padding:6px 18px;border-radius:12px;font-size:.9rem;letter-spacing:.04em;font-variant-caps:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .menu a.card{text-align:left}
 #lista h2{margin-bottom:14px}
 #zona{position:relative;height:320px;border-radius:14px;margin-bottom:14px;overflow:hidden}
@@ -123,23 +124,25 @@ footer{margin-top:auto;padding:12px;border-radius:18px}
 #tab button[data-f="O"]{color:#ff6b8a}
 /* letra un poco más pequeña en toda la página */
 html{font-size:14px}
+footer div{white-space:nowrap;font-size:.85rem;letter-spacing:.06em}
+body.con-boton{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 body{font-size:1rem}
 </style>
 </head>
 <body>
 <div id="carga" role="status" aria-label="Cargando">
   <div class="aro"><img src="data:image/png;base64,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" alt=""></div>
-  <span class="titulo">「 brasstouch 」</span>
+  <span class="titulo">「 ross 」</span>
 </div>
 <main>
   <header class="barra">
-    <a class="logo burbuja" href="#" data-ir="portada" aria-label="Inicio"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M42 90V42H90M158 110v48h-48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="square"/><text x="100" y="124" text-anchor="middle" font-size="92" font-weight="700" fill="#FFFFFF" style="font-family: Jost, 'Space Grotesk', sans-serif">s</text></svg></a>
-    <h1 class="nombre burbuja">⌈ BRASSTOUCH ⌋</h1>
+    <a class="logo burbuja" href="#" data-ir="portada" aria-label="Inicio"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M42 90V42H90M158 110v48h-48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="square"/><path d="M113.500 89C113.500 84 108 80.500 100 80.500C92 80.500 86.500 84 86.500 90C86.500 97 93 98.500 100 100C107 101.500 113.500 103 113.500 110C113.500 116 108 119.500 100 119.500C92 119.500 86.500 116 86.500 111" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/></svg></a>
+    <h1 class="nombre burbuja">⌈ ROSS ⌋</h1>
   </header>
+  <p class="usuario burbuja" id="usuario" hidden></p>
   <div class="panel" id="portada">
   <p class="info">Protege y administra tu grupo de Telegram.</p>
   <nav class="menu">
-    <a class="card burbuja" data-l="grupo" data-i='<path d="M16 10v12M10 16h12"/>'><div><strong>Añadir a un grupo</strong></div></a>
     <a class="card burbuja" data-l="soporte" data-i='<path d="M11 11h10v8h-6l-4 3z"/>'><div><strong>Soporte</strong></div></a>
     <a class="card burbuja" data-l="canal" data-i='<path d="M22 10 10 15l4 2 2 5 2-3 3 2z"/>'><div><strong>Canal oficial</strong></div></a>
     <a class="card burbuja" data-l="comunidades" data-i='<circle cx="16" cy="16" r="8"/><path d="M8 16h16M16 8c-5 5-5 11 0 16M16 8c5 5 5 11 0 16"/>'><div><strong>Comunidades</strong></div></a>
@@ -148,7 +151,6 @@ body{font-size:1rem}
 
   </div>
   <section class="panel" id="lista" hidden>
-    <a class="volver burbuja" href="#" data-ir="portada">← Atrás</a>
     <h2 class="titulo">「 minijuegos 」</h2>
     <nav class="menu">
     <a class="card burbuja" href="#" data-ir="juego" data-i='<path d="M8 10h7v12H8zM17 10h7v12h-7z"/>'><div><strong>Parejas</strong></div></a>
@@ -158,53 +160,55 @@ body{font-size:1rem}
     <a class="card burbuja" href="#" data-ir="serpiente" data-i='<path d="M9 22h7v-6h-6v-6h10v5h4"/>'><div><strong>Serpiente</strong></div></a>
     <a class="card burbuja" href="#" data-ir="n2048" data-i='<path d="M8 8h7v7H8zM17 8h7v7h-7zM8 17h7v7H8zM17 17h7v7h-7z"/>'><div><strong>2048</strong></div></a>
 </nav>
+    <a class="volver burbuja" href="#" data-ir="portada" aria-label="Atrás">←</a>
   </section>
   <section class="juego panel" id="juego" hidden>
-    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
     <h2 class="titulo">「 parejas 」</h2>
     <p class="marca"><span id="estado">Encuentra las 6</span><span>Intentos: <b id="intentos">0</b></span><span>Mejor: <b id="record">-</b></span></p>
     <div class="cartas" id="cartas"></div>
     <button class="burbuja" id="jugar">Barajar</button>
+    <a class="volver burbuja" href="#" data-ir="lista" aria-label="Atrás">←</a>
   </section>
   <section class="juego panel" id="atrapa" hidden>
-    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
     <h2 class="titulo">「 atrapa 」</h2>
     <p class="marca"><span>Puntos: <b id="puntos">0</b></span><span>Tiempo: <b id="tiempo">20</b></span><span>Récord: <b id="top">0</b></span></p>
     <div id="zona" class="burbuja"><button id="luz" aria-label="Atrapar luz" hidden></button></div>
     <button class="burbuja" id="empezar">Jugar</button>
+    <a class="volver burbuja" href="#" data-ir="lista" aria-label="Atrás">←</a>
   </section>
   <section class="juego panel" id="raya" hidden>
-    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
     <h2 class="titulo">「 tres en raya 」</h2>
     <p class="marca" id="mr"></p>
     <div class="tablero" id="tab"></div>
     <button class="burbuja accion" id="nueva">Nueva partida</button>
+    <a class="volver burbuja" href="#" data-ir="lista" aria-label="Atrás">←</a>
   </section>
   <section class="juego panel" id="secuencia" hidden>
-    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
     <h2 class="titulo">「 secuencia 」</h2>
     <p class="marca" id="ms"></p>
     <div class="tablero dos" id="pads"></div>
     <button class="burbuja accion" id="iniciar">Empezar</button>
+    <a class="volver burbuja" href="#" data-ir="lista" aria-label="Atrás">←</a>
   </section>
   <section class="juego panel" id="serpiente" hidden>
-    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
     <h2 class="titulo">「 serpiente 」</h2>
     <p class="marca" id="mv"></p>
     <canvas id="lienzo" class="burbuja" width="300" height="300"></canvas>
     <div class="flechas" data-para="v"><button class="burbuja" data-d="0">↑</button><button class="burbuja" data-d="3">←</button><button class="burbuja" data-d="2">↓</button><button class="burbuja" data-d="1">→</button></div>
     <button class="burbuja accion" id="arrancar">Jugar</button>
+    <a class="volver burbuja" href="#" data-ir="lista" aria-label="Atrás">←</a>
   </section>
   <section class="juego panel" id="n2048" hidden>
-    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
     <h2 class="titulo">「 2048 」</h2>
     <p class="marca" id="mn"></p>
     <div id="rejilla"></div>
     <button class="burbuja accion" id="reiniciar">Nueva partida</button>
+    <a class="volver burbuja" href="#" data-ir="lista" aria-label="Atrás">←</a>
   </section>
   <footer class="burbuja">
     <div>Última actualización: 21 de diciembre de 2026</div>
-    <div>© 2026 brasstouch. Todos los derechos reservados.</div>
+    <div>© 2026 brasstouch</div>
+    <div>Todos los derechos reservados</div>
   </footer>
 </main>
 <script>
@@ -217,6 +221,35 @@ const tg = window.Telegram?.WebApp;
 tg?.ready(); tg?.expand();
 if (tg?.isVersionAtLeast("6.1")) { tg.setHeaderColor("#000208"); tg.setBackgroundColor("#01040f"); }
 
+// Quién juega: @usuario o, si no tiene, su nombre (solo se muestra; no se envía a ningún sitio)
+const jugador = tg?.initDataUnsafe?.user;
+if (jugador) {
+  const nombre = jugador.username ? "@" + jugador.username : [jugador.first_name, jugador.last_name].filter(Boolean).join(" ");
+  if (nombre) { $("usuario").textContent = nombre; $("usuario").hidden = false; }
+}
+
+// Vibración (solo dentro de Telegram)
+const vibrar = (t = "light") => { if (tg?.isVersionAtLeast("6.1")) tg.HapticFeedback.impactOccurred(t); };
+const notificar = t => { if (tg?.isVersionAtLeast("6.1")) tg.HapticFeedback.notificationOccurred(t); };
+
+// Récords: en el dispositivo (localStorage) y en la nube de Telegram, para que sigan al usuario.
+const nube = tg?.initData && tg.isVersionAtLeast("6.9") ? tg.CloudStorage : null;
+function guardar(clave, valor) {
+  try { localStorage.setItem(clave, valor); } catch {}
+  try { nube?.setItem(clave, String(valor)); } catch {}
+}
+// Al abrir: si la nube tiene un récord mejor lo usa; si el local es mejor, lo sube.
+function sincronizar(clave, actual, mejor, aplicar) {
+  try {
+    nube?.getItem(clave, (error, valor) => {
+      if (error) return;
+      const n = Number(valor) || 0;
+      if (n && mejor(n)) { aplicar(n); try { localStorage.setItem(clave, n); } catch {} }
+      else if (actual() && actual() !== n) { try { nube.setItem(clave, String(actual())); } catch {} }
+    });
+  } catch {}
+}
+
 
 // Juego: encontrar las parejas
 const FIGURAS = ['<circle cx="16" cy="16" r="7"/>', '<path d="m16 8 8 15H8z"/>', '<path d="M9 9h14v14H9z"/>',
@@ -225,6 +258,7 @@ const FIGURAS = ['<circle cx="16" cy="16" r="7"/>', '<path d="m16 8 8 15H8z"/>',
 let abiertas = [], intentos = 0, halladas = 0, record = 0, espera;
 try { record = Number(localStorage.getItem("parejas")) || 0; } catch {}
 if (record) $("record").textContent = record;
+sincronizar("parejas", () => record, n => !record || n < record, n => { record = n; $("record").textContent = n; });
 function barajar() {
   clearTimeout(espera); abiertas = []; intentos = halladas = 0;
   $("intentos").textContent = 0; $("estado").textContent = "Encuentra las 6";
@@ -241,7 +275,7 @@ function barajar() {
 function abrir(b) {
   if (abiertas.length === 2 || b.classList.contains("ver")) return;
   b.classList.add("ver"); abiertas.push(b);
-  if (tg?.isVersionAtLeast("6.1")) tg.HapticFeedback.impactOccurred("light");
+  vibrar();
   if (abiertas.length < 2) return;
   $("intentos").textContent = ++intentos;
   const [x, y] = abiertas;
@@ -251,11 +285,12 @@ function abrir(b) {
     return;
   }
   x.classList.add("ok"); y.classList.add("ok"); animarEl(x, "gana"); animarEl(y, "gana"); abiertas = [];
+  vibrar("medium");
   if (++halladas < 6) return;
-  $("estado").textContent = "¡Ganaste!";
+  $("estado").textContent = "¡Ganaste!"; notificar("success");
   if (!record || intentos < record) {
     record = intentos; $("record").textContent = record;
-    try { localStorage.setItem("parejas", record); } catch {}
+    guardar("parejas", record);
   }
 }
 $("jugar").addEventListener("click", barajar);
@@ -276,6 +311,7 @@ document.querySelectorAll("[data-l]").forEach(a => {
 let puntos = 0, resta = 0, reloj, top20 = 0;
 try { top20 = Number(localStorage.getItem("atrapa")) || 0; } catch {}
 $("top").textContent = top20;
+sincronizar("atrapa", () => top20, n => n > top20, n => { top20 = n; $("top").textContent = n; });
 function mover() {
   animarEl($("luz"), "salta");
   $("luz").style.left = Math.random() * ($("zona").clientWidth - 64) + "px";
@@ -288,11 +324,11 @@ $("empezar").addEventListener("click", () => {
   reloj = setInterval(() => {
     $("tiempo").textContent = --resta;
     if (resta > 0) return;
-    parar();
-    if (puntos > top20) { top20 = puntos; $("top").textContent = top20; try { localStorage.setItem("atrapa", top20); } catch {} }
+    parar(); if (puntos) notificar("success");
+    if (puntos > top20) { top20 = puntos; $("top").textContent = top20; guardar("atrapa", top20); }
   }, 1000);
 });
-$("luz").addEventListener("pointerdown", () => { $("puntos").textContent = ++puntos; mover(); });
+$("luz").addEventListener("pointerdown", () => { $("puntos").textContent = ++puntos; vibrar(); mover(); });
 
 function animarEl(el, clase) { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); }
 function sacudir(el) { animarEl(el, "sacude"); }
@@ -306,11 +342,11 @@ const celdas = [...Array(9)].map((_, i) => {
   b.addEventListener("click", () => jugarRaya(i));
   $("tab").append(b); return b;
 });
-function poner(i, f) { casillas[i] = celdas[i].textContent = f; celdas[i].dataset.f = f; animarEl(celdas[i], "salta"); }
+function poner(i, f) { casillas[i] = celdas[i].textContent = f; celdas[i].dataset.f = f; animarEl(celdas[i], "salta"); vibrar(); }
 function revisar() {
   const l = LINEAS.find(([a,b,c]) => casillas[a] && casillas[a] === casillas[b] && casillas[a] === casillas[c]);
-  if (l) { l.forEach(n => animarEl(celdas[n], "gana")); fin = true; $("mr").textContent = casillas[l[0]] === "X" ? "¡Ganaste!" : "Gana el bot"; }
-  else if (casillas.every(Boolean)) { fin = true; $("mr").textContent = "Empate"; }
+  if (l) { l.forEach(n => animarEl(celdas[n], "gana")); fin = true; $("mr").textContent = casillas[l[0]] === "X" ? "¡Ganaste!" : "Gana el bot"; notificar(casillas[l[0]] === "X" ? "success" : "error"); }
+  else if (casillas.every(Boolean)) { fin = true; $("mr").textContent = "Empate"; notificar("warning"); }
   return fin;
 }
 function jugarRaya(i) {
@@ -352,8 +388,8 @@ function ronda() {
 }
 function tocar(i) {
   if (!escucha) return;
-  brillo(i, 180);
-  if (i !== serie[paso]) { sacudir($("pads")); const r = serie.length - 1; pararSec(); $("ms").textContent = "Fallaste. Rondas superadas: " + r; return; }
+  brillo(i, 180); vibrar();
+  if (i !== serie[paso]) { notificar("error"); sacudir($("pads")); const r = serie.length - 1; pararSec(); $("ms").textContent = "Fallaste. Rondas superadas: " + r; return; }
   if (++paso === serie.length) { escucha = false; luego(ronda, 500); }
 }
 $("iniciar").addEventListener("click", () => { pararSec(); serie = []; $("iniciar").hidden = true; ronda(); });
@@ -377,6 +413,7 @@ let cuerpo, rumbo, proximo, comida, marcha, mejorV = 0;
 let antes, hora = 0, cuadro;
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 try { mejorV = Number(localStorage.getItem("serpiente")) || 0; } catch {}
+sincronizar("serpiente", () => mejorV, n => n > mejorV, n => { mejorV = n; if (cuerpo) marcador(); });
 function marcador() { $("mv").textContent = "Puntos: " + (cuerpo.length - 3) + " · Récord: " + mejorV; }
 function dibujar() {
   ctx.clearRect(0, 0, 300, 300);
@@ -402,15 +439,15 @@ function avanzar() {
   const come = x === comida[0] && y === comida[1];
   const resto = come ? cuerpo : cuerpo.slice(0, -1);
   if (x < 0 || y < 0 || x > 14 || y > 14 || resto.some(c => c[0] === x && c[1] === y)) {
-    clearInterval(marcha); cancelAnimationFrame(cuadro); marcha = 0; antes = cuerpo; dibujar(); sacudir($("lienzo"));
+    clearInterval(marcha); cancelAnimationFrame(cuadro); marcha = 0; antes = cuerpo; dibujar(); sacudir($("lienzo")); notificar("error");
     $("arrancar").hidden = false; $("mv").textContent = "Fin. " + $("mv").textContent;
     return;
   }
   antes = cuerpo; hora = performance.now();
   cuerpo = [[x, y], ...resto];
   if (come) {
-    nuevaComida();
-    if (cuerpo.length - 3 > mejorV) { mejorV = cuerpo.length - 3; try { localStorage.setItem("serpiente", mejorV); } catch {} }
+    nuevaComida(); vibrar();
+    if (cuerpo.length - 3 > mejorV) { mejorV = cuerpo.length - 3; guardar("serpiente", mejorV); }
     marcador();
   }
 }
@@ -424,6 +461,7 @@ deslizar($("lienzo"), girar);
 // 2048
 let tabla, total, mejorN = 0;
 try { mejorN = Number(localStorage.getItem("n2048")) || 0; } catch {}
+sincronizar("n2048", () => mejorN, n => n > mejorN, n => { mejorN = n; if (tabla) pintar(); });
 const fichas = [...Array(16)].map(() => { const d = document.createElement("div"); d.className = "burbuja"; d.append(document.createElement("b")); $("rejilla").append(d); return d; });
 function soltar() {
   const libres = tabla.map((v, i) => v ? -1 : i).filter(i => i >= 0);
@@ -461,8 +499,9 @@ function mover2048(d) {
   if (!r.cambio) return;
   tabla = r.nueva; total += r.ganado;
   const nacida = soltar();
-  if (total > mejorN) { mejorN = total; try { localStorage.setItem("n2048", mejorN); } catch {} }
+  if (total > mejorN) { mejorN = total; guardar("n2048", mejorN); }
   const sigue = [0,1,2,3].some(x => juntar(tabla, x).cambio);
+  if (!sigue) notificar("error"); else vibrar(r.ganado ? "medium" : "light");
   pintar(!sigue ? "Fin. " : tabla.includes(2048) ? "¡2048! " : "");
   animar(r, nacida);
 }
@@ -490,8 +529,14 @@ addEventListener("keydown", e => {
 
 // Navegación sin cambiar la dirección: Telegram guarda sus datos en ella.
 let actual = "portada";
+const boton = tg?.initData && tg.isVersionAtLeast("6.1") && LINKS.grupo ? tg.MainButton : null;
+if (boton) {
+  boton.setParams({ text: "Añadir a un grupo", color: "#1f6bff", text_color: "#ffffff" });
+  boton.onClick(() => { vibrar(); tg.openTelegramLink(LINKS.grupo); });
+}
 function ir(destino) {
   actual = destino;
+  if (boton) { destino === "portada" ? boton.show() : boton.hide(); document.body.classList.toggle("con-boton", destino === "portada"); }
   ["portada", "lista", "juego", "atrapa", "raya", "secuencia", "serpiente", "n2048"].forEach(id => $(id).hidden = id !== destino);
   if (destino !== "atrapa") parar();
   nuevaRaya(); pararSec(); pararSerpiente();
