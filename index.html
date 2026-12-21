@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>「 ʙʀᴀꜱꜱᴛᴏᴜᴄʜ 」</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark}
+body{min-height:100vh;color:#fff;font-family:'Jost',system-ui,sans-serif;font-variant-caps:all-small-caps;letter-spacing:.08em;
+  padding:env(safe-area-inset-top,0px) 14px calc(20px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;font-variant-caps:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.burbuja{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+main{max-width:520px;margin:auto}
+/* un solo tamaño para los títulos */
+.titulo{font-size:1.25rem;font-weight:500;letter-spacing:.14em}
+header{display:flex;justify-content:center;padding:14px 0}
+header .titulo{padding:3px 14px;border-radius:999px}
+h2{text-align:center;margin-bottom:16px}
+.cabeza{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0 18px}
+.cabeza img{width:72px;height:72px;filter:drop-shadow(0 0 10px var(--neon))}
+.cabeza h1{font-size:1.5rem;font-weight:500;letter-spacing:.14em;text-align:center;text-shadow:0 0 8px var(--neon)}
+.menu{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.card{display:flex;align-items:center;gap:14px;padding:11px 18px 11px 12px;border-radius:999px;text-align:left;transition:transform .15s}
+.card:active{transform:scale(.97)}
+.card svg{width:46px;height:46px;flex:none}
+.card div{flex:1;min-width:0}
+.card strong{display:block;font-size:1.1rem;font-weight:500}
+.card small{display:block;font-size:.95rem;opacity:.7}
+footer{text-align:center;margin-top:18px;font-size:.95rem;line-height:1.9;opacity:.8}
+footer button{background:none;border:0;text-decoration:underline}
+.info{text-align:center;opacity:.8;margin-bottom:20px}
+.juego{text-align:center}
+.marca{display:flex;justify-content:center;gap:22px;margin-bottom:20px;font-size:1.05rem}
+.cartas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:0 auto 20px}
+.carta{aspect-ratio:1;border-radius:18px;display:grid;place-items:center}
+.carta svg{width:62%;height:62%;visibility:hidden}
+.carta.ver{background:rgba(140,196,242,.3)}
+.carta.ver svg{visibility:visible}
+.carta.ok{opacity:.45}
+#jugar{padding:10px 30px;border-radius:999px;font-size:1.1rem}
+[hidden]{display:none!important}
+:root{--neon:#22d3ff;--azul:#1f6bff}
+  #carga { position: fixed; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: 24px; overflow: hidden; isolation: isolate; background: linear-gradient(160deg, #000103, #020a24 50%, #00101c); transition: opacity .5s, visibility .5s; }
+  /* manchas de luz difuminadas que se mueven detrás del icono */
+  #carga::before, #carga::after { content: ""; position: absolute; z-index: -1; width: 90vmax; aspect-ratio: 1; border-radius: 50%; filter: blur(60px); animation: flotar 5s ease-in-out infinite alternate; }
+  #carga::before { top: -35vmax; left: -35vmax; background: radial-gradient(circle, rgba(34,211,255,.28), transparent 65%); }
+  #carga::after { bottom: -35vmax; right: -35vmax; background: radial-gradient(circle, rgba(20,90,255,.38), transparent 65%); animation-delay: -2.5s; }
+  @keyframes flotar { to { transform: translate(12vmax, 8vmax) scale(1.25); } }
+  #carga.fuera { opacity: 0; visibility: hidden; }
+  .aro { position: relative; width: 100px; aspect-ratio: 1; display: grid; place-items: center; }
+  .aro::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--neon); border-bottom-color: var(--azul); filter: drop-shadow(0 0 8px var(--neon)); animation: girar 1.1s linear infinite; }
+  .aro img { width: 50px; opacity: .6; filter: drop-shadow(0 0 10px var(--neon)); }
+  @keyframes girar { to { transform: rotate(1turn); } }
+body{background:linear-gradient(180deg,#000208,#01040f 55%,#061647) fixed}
+.aro img{width:50px;opacity:.6}
+.panel{border-radius:18px;padding:18px 12px 24px;background:rgba(0,0,0,.12);border:1px solid rgba(34,211,255,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 14px rgba(34,211,255,.35),inset 0 0 14px rgba(31,107,255,.25)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+/* estilo de las capturas */
+body{background:linear-gradient(180deg,#123a5e 0%,#0a2038 42%,#040a14 100%) fixed;min-height:100dvh;display:flex;flex-direction:column}
+.burbuja{background:rgba(4,20,40,.55);border:1px solid rgba(255,255,255,.1);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+main{width:100%;flex:1;display:flex;flex-direction:column}
+.cabeza h1{padding:10px 40px;border-radius:14px}
+.panel{background:rgba(4,20,40,.45);border:1px solid rgba(255,255,255,.08);box-shadow:none;border-radius:18px}
+.card,#jugar{border-radius:14px}
+.card svg{border-radius:10px}
+footer{margin-top:auto;padding:12px;border-radius:18px}
+.panel{margin-bottom:14px}
+/* barra superior, sin brillo */
+.barra{display:flex;align-items:center;gap:8px;padding:10px 0 14px}
+.logo{width:44px;height:44px;flex:none;border-radius:12px;padding:4px;margin-right:auto;object-fit:contain}
+.inicio{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center}
+.inicio svg{width:22px;height:22px}
+.nombre{flex:0 1 224px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:.9rem;font-weight:500;letter-spacing:.14em;font-variant-caps:normal;text-shadow:none;white-space:nowrap}
+.panel,.logo,.nombre,.inicio{box-shadow:none}
+.barra{justify-content:center;position:relative;min-height:68px}
+.logo{position:absolute;left:0;top:10px;padding:2px;margin:0}
+.logo svg{width:100%;height:100%}
+.nombre{flex:0 1 224px}
+.volver{display:inline-block;padding:6px 14px;border-radius:12px;margin-bottom:12px}
+.menu a.card{text-align:left}
+#lista h2{margin-bottom:14px}
+#zona{position:relative;height:320px;border-radius:14px;margin-bottom:14px;overflow:hidden}
+#luz{position:absolute;width:62px;height:62px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.25)}
+#empezar{padding:10px 30px;border-radius:14px}
+.barra{margin-bottom:14px}
+.card svg{width:36px;height:36px}
+.tablero{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto 16px}
+.tablero.dos{grid-template-columns:repeat(2,1fr)}
+.tablero button{aspect-ratio:1;border-radius:14px;font-size:2rem}
+.tablero button.on{background:rgba(255,255,255,.85);color:#071528}
+.accion{padding:10px 30px;border-radius:14px}
+#lienzo{display:block;width:100%;max-width:300px;margin:0 auto 12px;border-radius:14px;touch-action:none}
+#rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:300px;margin:0 auto 16px;touch-action:none;user-select:none}
+#rejilla div{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:1.3rem}
+.flechas{display:grid;grid-template-columns:repeat(3,56px);justify-content:center;gap:6px;margin-bottom:14px}
+.flechas button{height:44px;border-radius:12px;touch-action:none}
+.flechas button:first-child{grid-column:2}
+.flechas button:nth-child(2){grid-row:2;grid-column:1}
+.flechas button:nth-child(3){grid-row:2;grid-column:2}
+.flechas button:nth-child(4){grid-row:2;grid-column:3}
+#rejilla b{width:100%;height:100%;display:grid;place-items:center;border-radius:inherit;font-weight:500}
+#rejilla b[data-v]:not([data-v=""]){background:#123a5e}
+#rejilla b[data-v="8"],#rejilla b[data-v="16"],#rejilla b[data-v="32"]{background:#1d5f9e!important}
+#rejilla b[data-v="64"],#rejilla b[data-v="128"],#rejilla b[data-v="256"]{background:#1f6bff!important}
+#rejilla b[data-v="512"],#rejilla b[data-v="1024"],#rejilla b[data-v="2048"]{background:#22d3ff!important;color:#071528}
+.carta.ver svg{animation:voltear .25s ease-out}
+.salta{animation:salta .22s ease-out}
+.gana{animation:gana .5s ease-in-out 2}
+.sacude{animation:sacude .35s}
+#pads button{transition:background .12s,transform .12s}
+#pads button.on{transform:scale(1.06)}
+@keyframes voltear{from{transform:rotateY(90deg)}}
+@keyframes salta{from{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}}
+@keyframes gana{50%{transform:scale(1.12);background:rgba(34,211,255,.5)}}
+@keyframes sacude{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#tab button[data-f="X"]{color:#22d3ff}
+#tab button[data-f="O"]{color:#ff6b8a}
+</style>
+</head>
+<body>
+<div id="carga" role="status" aria-label="Cargando">
+  <div class="aro"><img src="data:image/png;base64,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" alt=""></div>
+  <span class="titulo">「 brasstouch 」</span>
+</div>
+<main>
+  <header class="barra">
+    <a class="logo burbuja" href="#" data-ir="portada" aria-label="Inicio"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M42 90V42H90M158 110v48h-48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="square"/><text x="100" y="128" text-anchor="middle" font-size="108" font-weight="700" fill="#FFFFFF" style="font-family: Jost, 'Space Grotesk', sans-serif">s</text></svg></a>
+    <h1 class="nombre burbuja">⌈ BRASSTOUCH ⌋</h1>
+  </header>
+  <div class="panel" id="portada">
+  <p class="info">Protege y administra tu grupo de Telegram.</p>
+  <nav class="menu">
+    <a class="card burbuja" data-l="grupo" data-i='<path d="M16 10v12M10 16h12"/>'><div><strong>Añadir a un grupo</strong></div></a>
+    <a class="card burbuja" data-l="soporte" data-i='<path d="M11 11h10v8h-6l-4 3z"/>'><div><strong>Soporte</strong></div></a>
+    <a class="card burbuja" data-l="canal" data-i='<path d="M22 10 10 15l4 2 2 5 2-3 3 2z"/>'><div><strong>Canal oficial</strong></div></a>
+    <a class="card burbuja" data-l="comunidades" data-i='<circle cx="16" cy="16" r="8"/><path d="M8 16h16M16 8c-5 5-5 11 0 16M16 8c5 5 5 11 0 16"/>'><div><strong>Comunidades</strong></div></a>
+    <a class="card burbuja" href="#" data-ir="lista" data-i='<path d="M9 13h14v9H9zM12 17h4M14 15v4M20 17h.5"/>'><div><strong>Minijuegos</strong></div></a>
+  </nav>
+  <p class="info" id="aviso" role="status" hidden></p>
+
+  </div>
+  <section class="panel" id="lista" hidden>
+    <a class="volver burbuja" href="#" data-ir="portada">← Atrás</a>
+    <h2 class="titulo">「 minijuegos 」</h2>
+    <nav class="menu">
+    <a class="card burbuja" href="#" data-ir="juego" data-i='<path d="M8 10h7v12H8zM17 10h7v12h-7z"/>'><div><strong>Parejas</strong></div></a>
+    <a class="card burbuja" href="#" data-ir="atrapa" data-i='<circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2"/>'><div><strong>Atrapa</strong></div></a>
+        <a class="card burbuja" href="#" data-ir="raya" data-i='<path d="M13 8v16M19 8v16M8 13h16M8 19h16"/>'><div><strong>Tres en raya</strong></div></a>
+    <a class="card burbuja" href="#" data-ir="secuencia" data-i='<path d="M9 9h6v6H9zM17 9h6v6h-6zM9 17h6v6H9zM17 17h6v6h-6z"/>'><div><strong>Secuencia</strong></div></a>
+    <a class="card burbuja" href="#" data-ir="serpiente" data-i='<path d="M9 22h7v-6h-6v-6h10v5h4"/>'><div><strong>Serpiente</strong></div></a>
+    <a class="card burbuja" href="#" data-ir="n2048" data-i='<path d="M8 8h7v7H8zM17 8h7v7h-7zM8 17h7v7H8zM17 17h7v7h-7z"/>'><div><strong>2048</strong></div></a>
+</nav>
+  </section>
+  <section class="juego panel" id="juego" hidden>
+    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
+    <h2 class="titulo">「 parejas 」</h2>
+    <p class="marca"><span id="estado">Encuentra las 6</span><span>Intentos: <b id="intentos">0</b></span><span>Mejor: <b id="record">-</b></span></p>
+    <div class="cartas" id="cartas"></div>
+    <button class="burbuja" id="jugar">Barajar</button>
+  </section>
+  <section class="juego panel" id="atrapa" hidden>
+    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
+    <h2 class="titulo">「 atrapa 」</h2>
+    <p class="marca"><span>Puntos: <b id="puntos">0</b></span><span>Tiempo: <b id="tiempo">20</b></span><span>Récord: <b id="top">0</b></span></p>
+    <div id="zona" class="burbuja"><button id="luz" aria-label="Atrapar luz" hidden></button></div>
+    <button class="burbuja" id="empezar">Jugar</button>
+  </section>
+  <section class="juego panel" id="raya" hidden>
+    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
+    <h2 class="titulo">「 tres en raya 」</h2>
+    <p class="marca" id="mr"></p>
+    <div class="tablero" id="tab"></div>
+    <button class="burbuja accion" id="nueva">Nueva partida</button>
+  </section>
+  <section class="juego panel" id="secuencia" hidden>
+    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
+    <h2 class="titulo">「 secuencia 」</h2>
+    <p class="marca" id="ms"></p>
+    <div class="tablero dos" id="pads"></div>
+    <button class="burbuja accion" id="iniciar">Empezar</button>
+  </section>
+  <section class="juego panel" id="serpiente" hidden>
+    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
+    <h2 class="titulo">「 serpiente 」</h2>
+    <p class="marca" id="mv"></p>
+    <canvas id="lienzo" class="burbuja" width="300" height="300"></canvas>
+    <div class="flechas" data-para="v"><button class="burbuja" data-d="0">↑</button><button class="burbuja" data-d="3">←</button><button class="burbuja" data-d="2">↓</button><button class="burbuja" data-d="1">→</button></div>
+    <button class="burbuja accion" id="arrancar">Jugar</button>
+  </section>
+  <section class="juego panel" id="n2048" hidden>
+    <a class="volver burbuja" href="#" data-ir="lista">← Atrás</a>
+    <h2 class="titulo">「 2048 」</h2>
+    <p class="marca" id="mn"></p>
+    <div id="rejilla"></div>
+    <button class="burbuja accion" id="reiniciar">Nueva partida</button>
+  </section>
+  <footer class="burbuja">
+    <div>Última actualización: 21 de diciembre de 2026</div>
+    <div>© 2026 brasstouch. Todos los derechos reservados.</div>
+  </footer>
+</main>
+<script>
+// EDITA AQUÍ tus enlaces (déjalos vacíos si aún no los tienes).
+const LINKS = { grupo: "", soporte: "https://t.me/grupoparahaceramigos2026", canal: "https://t.me/ojosdezaffiro", comunidades: "" };
+// Iconos
+const icono = d => `<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><rect width="32" height="32" rx="8" fill="#000" fill-opacity=".75" stroke="none"/>${d}</svg>`;
+const $ = id => document.getElementById(id);
+const tg = window.Telegram?.WebApp;
+tg?.ready(); tg?.expand();
+if (tg?.isVersionAtLeast("6.1")) { tg.setHeaderColor("#000208"); tg.setBackgroundColor("#01040f"); }
+
+
+// Juego: encontrar las parejas
+const FIGURAS = ['<circle cx="16" cy="16" r="7"/>', '<path d="m16 8 8 15H8z"/>', '<path d="M9 9h14v14H9z"/>',
+  '<path d="M16 25s-9-5-9-11a4.500 4.500 0 0 1 9-2 4.500 4.500 0 0 1 9 2c0 6-9 11-9 11z"/>',
+  '<path d="m16 7 3 6 6 1-4.500 4 1 7-5.500-3-5.500 3 1-7L7 14l6-1z"/>', '<path d="M18 6 9 18h6l-1 8 9-12h-6z"/>'];
+let abiertas = [], intentos = 0, halladas = 0, record = 0, espera;
+try { record = Number(localStorage.getItem("parejas")) || 0; } catch {}
+if (record) $("record").textContent = record;
+function barajar() {
+  clearTimeout(espera); abiertas = []; intentos = halladas = 0;
+  $("intentos").textContent = 0; $("estado").textContent = "Encuentra las 6";
+  const mazo = [0,1,2,3,4,5,0,1,2,3,4,5];
+  for (let i = mazo.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [mazo[i], mazo[j]] = [mazo[j], mazo[i]]; }
+  $("cartas").replaceChildren(...mazo.map(n => {
+    const b = document.createElement("button");
+    b.className = "carta burbuja"; b.dataset.n = n; b.innerHTML = icono(FIGURAS[n]);
+    b.setAttribute("aria-label", "Carta");
+    b.addEventListener("click", () => abrir(b));
+    return b;
+  }));
+}
+function abrir(b) {
+  if (abiertas.length === 2 || b.classList.contains("ver")) return;
+  b.classList.add("ver"); abiertas.push(b);
+  if (tg?.isVersionAtLeast("6.1")) tg.HapticFeedback.impactOccurred("light");
+  if (abiertas.length < 2) return;
+  $("intentos").textContent = ++intentos;
+  const [x, y] = abiertas;
+  if (x.dataset.n !== y.dataset.n) {
+    sacudir(x); sacudir(y);
+    espera = setTimeout(() => { x.classList.remove("ver"); y.classList.remove("ver"); abiertas = []; }, 700);
+    return;
+  }
+  x.classList.add("ok"); y.classList.add("ok"); animarEl(x, "gana"); animarEl(y, "gana"); abiertas = [];
+  if (++halladas < 6) return;
+  $("estado").textContent = "¡Ganaste!";
+  if (!record || intentos < record) {
+    record = intentos; $("record").textContent = record;
+    try { localStorage.setItem("parejas", record); } catch {}
+  }
+}
+$("jugar").addEventListener("click", barajar);
+barajar();
+
+const avisar = t => { $("aviso").textContent = t; $("aviso").hidden = false; };
+document.querySelectorAll("[data-l]").forEach(a => {
+  const url = LINKS[a.dataset.l];
+  if (url) a.href = url;
+  a.target = "_blank"; a.rel = "noopener"; a.tabIndex = 0;
+  a.addEventListener("click", e => {
+    if (!url) return avisar("Próximamente");
+    if (!tg?.initData) return;
+    e.preventDefault();
+    url.startsWith("https://t.me/") ? tg.openTelegramLink(url) : tg.openLink(url);
+  });
+});
+// Atrapa
+let puntos = 0, resta = 0, reloj, top20 = 0;
+try { top20 = Number(localStorage.getItem("atrapa")) || 0; } catch {}
+$("top").textContent = top20;
+function mover() {
+  animarEl($("luz"), "salta");
+  $("luz").style.left = Math.random() * ($("zona").clientWidth - 64) + "px";
+  $("luz").style.top = Math.random() * ($("zona").clientHeight - 64) + "px";
+}
+function parar() { clearInterval(reloj); $("luz").hidden = true; $("empezar").hidden = false; }
+$("empezar").addEventListener("click", () => {
+  puntos = 0; resta = 20; $("puntos").textContent = 0; $("tiempo").textContent = 20;
+  $("empezar").hidden = true; $("luz").hidden = false; mover();
+  reloj = setInterval(() => {
+    $("tiempo").textContent = --resta;
+    if (resta > 0) return;
+    parar();
+    if (puntos > top20) { top20 = puntos; $("top").textContent = top20; try { localStorage.setItem("atrapa", top20); } catch {} }
+  }, 1000);
+});
+$("luz").addEventListener("pointerdown", () => { $("puntos").textContent = ++puntos; mover(); });
+
+function animarEl(el, clase) { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); }
+function sacudir(el) { animarEl(el, "sacude"); }
+
+// Tres en raya contra el bot
+const LINEAS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let casillas, fin, turnoBot;
+const celdas = [...Array(9)].map((_, i) => {
+  const b = document.createElement("button");
+  b.className = "burbuja"; b.setAttribute("aria-label", "Casilla " + (i + 1));
+  b.addEventListener("click", () => jugarRaya(i));
+  $("tab").append(b); return b;
+});
+function poner(i, f) { casillas[i] = celdas[i].textContent = f; celdas[i].dataset.f = f; animarEl(celdas[i], "salta"); }
+function revisar() {
+  const l = LINEAS.find(([a,b,c]) => casillas[a] && casillas[a] === casillas[b] && casillas[a] === casillas[c]);
+  if (l) { l.forEach(n => animarEl(celdas[n], "gana")); fin = true; $("mr").textContent = casillas[l[0]] === "X" ? "¡Ganaste!" : "Gana el bot"; }
+  else if (casillas.every(Boolean)) { fin = true; $("mr").textContent = "Empate"; }
+  return fin;
+}
+function jugarRaya(i) {
+  if (fin || turnoBot || casillas[i]) return;
+  poner(i, "X"); if (revisar()) return;
+  turnoBot = setTimeout(() => {
+    turnoBot = 0;
+    const libres = casillas.map((v, n) => v ? -1 : n).filter(n => n >= 0);
+    const clave = f => libres.find(n => LINEAS.some(l => l.includes(n) && l.filter(x => casillas[x] === f).length === 2));
+    poner(clave("O") ?? clave("X") ?? (casillas[4] ? libres[Math.floor(Math.random() * libres.length)] : 4), "O");
+    revisar();
+  }, 300);
+}
+function nuevaRaya() {
+  clearTimeout(turnoBot); turnoBot = 0; fin = false; casillas = Array(9).fill("");
+  celdas.forEach(c => { c.textContent = ""; c.classList.remove("salta", "gana"); delete c.dataset.f; }); $("mr").textContent = "Tú juegas con X";
+}
+$("nueva").addEventListener("click", nuevaRaya);
+
+// Secuencia: repite las luces en orden
+let serie = [], paso = 0, escucha = false, tiempos = [];
+const pads = [1,2,3,4].map((n, i) => {
+  const b = document.createElement("button");
+  b.className = "burbuja"; b.textContent = n;
+  b.addEventListener("click", () => tocar(i));
+  $("pads").append(b); return b;
+});
+const luego = (f, ms) => tiempos.push(setTimeout(f, ms));
+function brillo(i, ms = 350) { pads[i].classList.add("on"); luego(() => pads[i].classList.remove("on"), ms); }
+function pararSec() {
+  tiempos.forEach(clearTimeout); tiempos = []; escucha = false;
+  pads.forEach(p => p.classList.remove("on")); $("iniciar").hidden = false; $("ms").textContent = "Repite las luces";
+}
+function ronda() {
+  escucha = false; paso = 0; serie.push(Math.floor(Math.random() * 4));
+  $("ms").textContent = "Ronda " + serie.length;
+  serie.forEach((p, n) => luego(() => brillo(p), 600 * (n + 1)));
+  luego(() => escucha = true, 600 * (serie.length + 1));
+}
+function tocar(i) {
+  if (!escucha) return;
+  brillo(i, 180);
+  if (i !== serie[paso]) { sacudir($("pads")); const r = serie.length - 1; pararSec(); $("ms").textContent = "Fallaste. Rondas superadas: " + r; return; }
+  if (++paso === serie.length) { escucha = false; luego(ronda, 500); }
+}
+$("iniciar").addEventListener("click", () => { pararSec(); serie = []; $("iniciar").hidden = true; ronda(); });
+
+// Deslizar el dedo: 0 arriba, 1 derecha, 2 abajo, 3 izquierda
+function deslizar(el, f) {
+  let x, y;
+  el.addEventListener("pointerdown", e => { x = e.clientX; y = e.clientY; });
+  el.addEventListener("pointerup", e => {
+    const dx = e.clientX - x, dy = e.clientY - y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+    f(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0));
+  });
+}
+// Para que Telegram no minimice la app al deslizar
+if (tg?.isVersionAtLeast("7.7")) tg.disableVerticalSwipes();
+
+// Serpiente
+const ctx = $("lienzo").getContext("2d"), PASOS = [[0,-1],[1,0],[0,1],[-1,0]];
+let cuerpo, rumbo, proximo, comida, marcha, mejorV = 0;
+let antes, hora = 0, cuadro;
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+try { mejorV = Number(localStorage.getItem("serpiente")) || 0; } catch {}
+function marcador() { $("mv").textContent = "Puntos: " + (cuerpo.length - 3) + " · Récord: " + mejorV; }
+function dibujar() {
+  ctx.clearRect(0, 0, 300, 300);
+  const t = !marcha || quieto ? 1 : Math.min(1, (performance.now() - hora) / 160);
+  ctx.fillStyle = "#fff";
+  cuerpo.forEach(([x, y], i) => {
+    const [ax, ay] = antes[Math.min(i, antes.length - 1)];
+    ctx.beginPath(); ctx.roundRect((ax + (x - ax) * t) * 20 + 1, (ay + (y - ay) * t) * 20 + 1, 18, 18, 6); ctx.fill();
+  });
+  ctx.fillStyle = "#22d3ff"; ctx.beginPath(); ctx.arc(comida[0] * 20 + 10, comida[1] * 20 + 10, quieto || !marcha ? 8 : 7 + Math.sin(performance.now() / 150) * 2, 0, 7); ctx.fill();
+}
+function nuevaComida() {
+  do comida = [Math.random() * 15 | 0, Math.random() * 15 | 0];
+  while (cuerpo.some(c => c[0] === comida[0] && c[1] === comida[1]));
+}
+function pararSerpiente() {
+  clearInterval(marcha); cancelAnimationFrame(cuadro); marcha = 0; cuerpo = [[7,7],[6,7],[5,7]]; antes = cuerpo; rumbo = proximo = 1;
+  nuevaComida(); dibujar(); marcador(); $("arrancar").hidden = false;
+}
+function avanzar() {
+  rumbo = proximo;
+  const [x, y] = [cuerpo[0][0] + PASOS[rumbo][0], cuerpo[0][1] + PASOS[rumbo][1]];
+  const come = x === comida[0] && y === comida[1];
+  const resto = come ? cuerpo : cuerpo.slice(0, -1);
+  if (x < 0 || y < 0 || x > 14 || y > 14 || resto.some(c => c[0] === x && c[1] === y)) {
+    clearInterval(marcha); cancelAnimationFrame(cuadro); marcha = 0; antes = cuerpo; dibujar(); sacudir($("lienzo"));
+    $("arrancar").hidden = false; $("mv").textContent = "Fin. " + $("mv").textContent;
+    return;
+  }
+  antes = cuerpo; hora = performance.now();
+  cuerpo = [[x, y], ...resto];
+  if (come) {
+    nuevaComida();
+    if (cuerpo.length - 3 > mejorV) { mejorV = cuerpo.length - 3; try { localStorage.setItem("serpiente", mejorV); } catch {} }
+    marcador();
+  }
+}
+const girar = d => { if (d !== (rumbo + 2) % 4) proximo = d; };
+$("arrancar").addEventListener("click", () => { pararSerpiente(); $("arrancar").hidden = true; marcha = setInterval(avanzar, 160);
+  (function pintarCuadro() { if (!marcha) return; dibujar(); cuadro = requestAnimationFrame(pintarCuadro); })();
+});
+document.querySelectorAll("[data-d]").forEach(b => b.addEventListener("pointerdown", () => girar(+b.dataset.d)));
+deslizar($("lienzo"), girar);
+
+// 2048
+let tabla, total, mejorN = 0;
+try { mejorN = Number(localStorage.getItem("n2048")) || 0; } catch {}
+const fichas = [...Array(16)].map(() => { const d = document.createElement("div"); d.className = "burbuja"; d.append(document.createElement("b")); $("rejilla").append(d); return d; });
+function soltar() {
+  const libres = tabla.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+  if (!libres.length) return -1;
+  const i = libres[Math.random() * libres.length | 0];
+  tabla[i] = Math.random() < .9 ? 2 : 4;
+  return i;
+}
+// Posiciones de la fila n, ordenadas desde el lado hacia el que se mueve
+const linea = (d, n) => [0,1,2,3].map(k => [k * 4 + n, n * 4 + 3 - k, (3 - k) * 4 + n, n * 4 + k][d]);
+function juntar(t, d) {
+  const nueva = [...t], viajes = [], unidas = []; let ganado = 0;
+  for (let n = 0; n < 4; n++) {
+    const pos = linea(d, n), origen = pos.filter(i => t[i]), v = origen.map(i => t[i]), r = [];
+    for (let i = 0; i < v.length; i++) {
+      const destino = pos[r.length];
+      viajes.push([origen[i], destino]);
+      if (v[i] === v[i + 1]) { viajes.push([origen[i + 1], destino]); unidas.push(destino); r.push(v[i] * 2); ganado += v[i] * 2; i++; }
+      else r.push(v[i]);
+    }
+    pos.forEach((p, i) => nueva[p] = r[i] || 0);
+  }
+  return { nueva, ganado, viajes, unidas, cambio: nueva.some((v, i) => v !== t[i]) };
+}
+function pintar(aviso = "") {
+  fichas.forEach((f, i) => {
+    const b = f.firstChild;
+    b.textContent = tabla[i] || ""; b.dataset.v = tabla[i] || "";
+  });
+  $("mn").textContent = aviso + "Puntos: " + total + " · Récord: " + mejorN;
+}
+function nuevo2048() { tabla = Array(16).fill(0); total = 0; soltar(); soltar(); pintar(); }
+function mover2048(d) {
+  const r = juntar(tabla, d);
+  if (!r.cambio) return;
+  tabla = r.nueva; total += r.ganado;
+  const nacida = soltar();
+  if (total > mejorN) { mejorN = total; try { localStorage.setItem("n2048", mejorN); } catch {} }
+  const sigue = [0,1,2,3].some(x => juntar(tabla, x).cambio);
+  pintar(!sigue ? "Fin. " : tabla.includes(2048) ? "¡2048! " : "");
+  animar(r, nacida);
+}
+function animar({ viajes, unidas }, nacida) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const lejos = {};  // por cada destino, la ficha que viene de más lejos
+  viajes.forEach(([de, a]) => {
+    const dx = fichas[de].offsetLeft - fichas[a].offsetLeft, dy = fichas[de].offsetTop - fichas[a].offsetTop;
+    if ((dx || dy) && (!lejos[a] || Math.abs(dx + dy) > Math.abs(lejos[a][0] + lejos[a][1]))) lejos[a] = [dx, dy];
+  });
+  Object.entries(lejos).forEach(([a, [dx, dy]]) =>
+    fichas[a].firstChild.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: 130, easing: "ease-out" }));
+  unidas.forEach(i => fichas[i].firstChild.animate([{ transform: "scale(1)" }, { transform: "scale(1.2)" }, { transform: "scale(1)" }], { duration: 160, delay: 120 }));
+  if (nacida >= 0) fichas[nacida].firstChild.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], { duration: 150, delay: 130, fill: "backwards" });
+}
+deslizar($("rejilla"), mover2048);
+$("reiniciar").addEventListener("click", nuevo2048);
+nuevo2048();
+addEventListener("keydown", e => {
+  const d = ["ArrowUp","ArrowRight","ArrowDown","ArrowLeft"].indexOf(e.key);
+  if (d < 0) return;
+  if (!$("serpiente").hidden) { e.preventDefault(); girar(d); }
+  if (!$("n2048").hidden) { e.preventDefault(); mover2048(d); }
+});
+
+// Navegación sin cambiar la dirección: Telegram guarda sus datos en ella.
+let actual = "portada";
+function ir(destino) {
+  actual = destino;
+  ["portada", "lista", "juego", "atrapa", "raya", "secuencia", "serpiente", "n2048"].forEach(id => $(id).hidden = id !== destino);
+  if (destino !== "atrapa") parar();
+  nuevaRaya(); pararSec(); pararSerpiente();
+  if (tg?.isVersionAtLeast("6.1")) destino === "portada" ? tg.BackButton.hide() : tg.BackButton.show();
+  scrollTo(0, 0);
+}
+document.querySelectorAll("[data-ir]").forEach(e => e.addEventListener("click", ev => { ev.preventDefault(); ir(e.dataset.ir); }));
+if (tg?.isVersionAtLeast("6.1")) tg.BackButton.onClick(() => ir(["juego", "atrapa", "raya", "secuencia", "serpiente", "n2048"].includes(actual) ? "lista" : "portada"));
+ir("portada");
+document.querySelectorAll(".card").forEach(c => c.insertAdjacentHTML("afterbegin", icono(c.dataset.i)));
+
+const carga = $("carga"), ocultar = () => carga.classList.add("fuera");
+setTimeout(ocultar, 2500);
+carga.addEventListener("click", ocultar);
+</script>
+</body>
+</html>
